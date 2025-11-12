@@ -8,6 +8,7 @@ private val playerAPI = PlayerAPI()
 private val scanner = Scanner(System.`in`)
 
 fun main() {
+    println("Welcome to the Soccer App!")
     var option: Int
     do {
         option = mainMenu()
@@ -22,6 +23,7 @@ fun main() {
 
 fun mainMenu(): Int {
     println(
+
         """
         |--------------------------------
         |      SOCCER APP - MAIN MENU
@@ -43,7 +45,7 @@ fun addPlayer() {
     scanner.nextLine()
     print("Enter Player Name: ")
     val name = scanner.nextLine()
-    print("Enter Player Position (number): ")
+    print("Enter Player Position: ")
     val position = scanner.nextLine()
     print("Enter Salary: ")
     val salary = scanner.nextDouble()
