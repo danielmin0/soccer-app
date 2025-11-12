@@ -1,6 +1,6 @@
-package ie.setu.SoccerApp.controllers
+package ie.setu.soccerapp.controllers
 
-import ie.setu.SoccerApp.models.Player
+import ie.setu.soccerapp.models.Player
 
 class PlayerAPI {
     private var players = ArrayList<Player>()
