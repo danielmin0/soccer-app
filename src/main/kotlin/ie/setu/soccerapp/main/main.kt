@@ -4,11 +4,15 @@ import ie.setu.soccerapp.controllers.PlayerAPI
 import ie.setu.soccerapp.models.Player
 import ie.setu.soccerapp.controllers.TrainingAPI
 import ie.setu.soccerapp.models.Training
+import ie.setu.soccerapp.controllers.TrainingPlayersAPI
+import ie.setu.soccerapp.models.TrainingPlayers
 import java.util.*
 
 private val playerAPI = PlayerAPI()
 private val scanner = Scanner(System.`in`)
 private val trainingAPI = TrainingAPI()
+private val trainingPlayersAPI = TrainingPlayersAPI()
+
 
 
 fun main() {
@@ -21,6 +25,8 @@ fun main() {
             2 -> listPlayers()
             3 -> addTraining()
             4 -> listTrainings()
+            5 -> addTrainingPlayer()
+            6 -> listTrainingPlayers()
             0 -> println("Exiting App...")
             else -> println("Invalid option. Try again.")
         }
@@ -39,6 +45,9 @@ fun mainMenu(): Int {
         |  3. Add Training Session
         |  4. List All Training Sessions
         |--------------------------------
+        |  5. Add Training Player Record
+        |  6. List All Training Player Records
+        |--------------------------------
         |  0. Exit
         |--------------------------------
     """.trimMargin()
@@ -46,6 +55,7 @@ fun mainMenu(): Int {
     print("Enter option: ")
     return scanner.nextInt()
 }
+
 
 
 fun addPlayer() {
@@ -91,5 +101,33 @@ fun addTraining() {
 
 fun listTrainings() {
     println(trainingAPI.listAllTrainings())
+}
+
+fun addTrainingPlayer() {
+    print("Enter Record ID: ")
+    val id = scanner.nextInt()
+    scanner.nextLine()
+    print("Enter Player ID: ")
+    val playerId = scanner.nextInt()
+    print("Enter Session ID: ")
+    val sessionId = scanner.nextInt()
+    print("Enter Time Attended (hours): ")
+    val timeAttended = scanner.nextDouble()
+    scanner.nextLine()
+    print("Is Player Injured? (true/false): ")
+    val isInjured = scanner.nextBoolean()
+    scanner.nextLine()
+    print("Enter Participation Level (low/mid/high): ")
+    val participationLevel = scanner.nextLine()
+
+    val isAdded = trainingPlayersAPI.add(
+        TrainingPlayers(id, playerId, sessionId, timeAttended, isInjured, participationLevel)
+    )
+    if (isAdded) println("Training-player record added successfully!")
+    else println("Training-player add failed.")
+}
+
+fun listTrainingPlayers() {
+    println(trainingPlayersAPI.listAllTrainingPlayers())
 }
 
