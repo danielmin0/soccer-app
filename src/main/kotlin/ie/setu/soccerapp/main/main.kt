@@ -27,6 +27,7 @@ fun main() {
             4 -> listTrainings()
             5 -> addTrainingPlayer()
             6 -> listTrainingPlayers()
+            7 -> generateReports()
             0 -> println("Exiting App...")
             else -> println("Invalid option. Try again.")
         }
@@ -47,6 +48,7 @@ fun mainMenu(): Int {
         |--------------------------------
         |  5. Add Training Player Record
         |  6. List All Training Player Records
+        |  7. Generate Training Reports
         |--------------------------------
         |  0. Exit
         |--------------------------------
@@ -131,3 +133,6 @@ fun listTrainingPlayers() {
     println(trainingPlayersAPI.listAllTrainingPlayers())
 }
 
+fun generateReports() {
+    println(trainingPlayersAPI.generateTrainingReports())
+}
