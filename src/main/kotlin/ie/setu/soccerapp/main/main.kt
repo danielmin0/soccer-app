@@ -7,6 +7,8 @@ import ie.setu.soccerapp.models.Training
 import ie.setu.soccerapp.controllers.TrainingPlayersAPI
 import ie.setu.soccerapp.models.TrainingPlayers
 import java.util.*
+import ie.setu.soccerapp.utils.isValidPosition
+import ie.setu.soccerapp.utils.isValidParticipation
 
 // create the API objects
 private val playerAPI = PlayerAPI()
@@ -67,8 +69,12 @@ fun addPlayer() {
     scanner.nextLine()
     print("Enter Player Name: ")
     val name = scanner.nextLine()
-    print("Enter Player Position: ")
+    print("Enter Player Position (GK/DEF/MID/FWD): ")
     val position = scanner.nextLine()
+    if (!isValidPosition(position)) {
+        println("Invalid position. Use GK, DEF, MID or FWD.")
+        return
+    }
     print("Enter Salary: ")
     val salary = scanner.nextDouble()
 
@@ -123,6 +129,10 @@ fun addTrainingPlayer() {
     scanner.nextLine()
     print("Enter Participation Level (low/mid/high): ")
     val participationLevel = scanner.nextLine()
+    if (!isValidParticipation(participationLevel)) {
+        println("Invalid participation level.")
+        return
+    }
 
     val isAdded = trainingPlayersAPI.add(
         TrainingPlayers(id, playerId, sessionId, timeAttended, isInjured, participationLevel)
