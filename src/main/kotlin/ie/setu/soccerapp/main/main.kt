@@ -8,18 +8,20 @@ import ie.setu.soccerapp.controllers.TrainingPlayersAPI
 import ie.setu.soccerapp.models.TrainingPlayers
 import java.util.*
 
+// create the API objects
 private val playerAPI = PlayerAPI()
-private val scanner = Scanner(System.`in`)
 private val trainingAPI = TrainingAPI()
 private val trainingPlayersAPI = TrainingPlayersAPI()
 
-
+// scanner for reading user input
+private val scanner = Scanner(System.`in`)
 
 fun main() {
     println("Welcome to the Soccer App!")
     var option: Int
     do {
         option = mainMenu()
+        // handle the menu choices
         when (option) {
             1 -> addPlayer()
             2 -> listPlayers()
@@ -34,6 +36,7 @@ fun main() {
     } while (option != 0)
 }
 
+// show the menu and return the option picked
 fun mainMenu(): Int {
     println(
         """
@@ -57,8 +60,6 @@ fun mainMenu(): Int {
     print("Enter option: ")
     return scanner.nextInt()
 }
-
-
 
 fun addPlayer() {
     print("Enter Player ID: ")
@@ -105,6 +106,7 @@ fun listTrainings() {
     println(trainingAPI.listAllTrainings())
 }
 
+// link a player to a training session
 fun addTrainingPlayer() {
     print("Enter Record ID: ")
     val id = scanner.nextInt()
@@ -133,6 +135,7 @@ fun listTrainingPlayers() {
     println(trainingPlayersAPI.listAllTrainingPlayers())
 }
 
+// show the report for each training session
 fun generateReports() {
     println(trainingPlayersAPI.generateTrainingReports())
 }
