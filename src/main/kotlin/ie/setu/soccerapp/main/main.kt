@@ -1,16 +1,15 @@
 package ie.setu.soccerapp.main
 
 import ie.setu.soccerapp.controllers.PlayerAPI
-import ie.setu.soccerapp.models.Player
-import ie.setu.soccerapp.controllers.TrainingAPI
-import ie.setu.soccerapp.models.Training
 import ie.setu.soccerapp.controllers.TrainingPlayersAPI
+import ie.setu.soccerapp.controllers.TrainingAPI
+import ie.setu.soccerapp.models.Player
+import ie.setu.soccerapp.models.Training
 import ie.setu.soccerapp.models.TrainingPlayers
 import java.util.*
 import ie.setu.soccerapp.utils.isValidPosition
 import ie.setu.soccerapp.utils.isValidParticipation
 
-// create the API objects
 private val playerAPI = PlayerAPI()
 private val trainingAPI = TrainingAPI()
 private val trainingPlayersAPI = TrainingPlayersAPI()
