@@ -1,5 +1,8 @@
 plugins {
     kotlin("jvm") version "2.2.20"
+    application
+    jacoco
+    id("org.jetbrains.dokka") version "1.9.10"
 }
 
 group = "ie.setu"
@@ -11,11 +14,23 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+application {
+    mainClass.set("ie.setu.soccerapp.main.MainKt")
 }
 
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
 }
-kotlin {
-    jvmToolchain(21)
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
 }
