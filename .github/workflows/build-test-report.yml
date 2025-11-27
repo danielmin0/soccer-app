@@ -19,6 +19,9 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - name: Run the Gradle Build
         run: ./gradlew build -x test
 
@@ -38,6 +41,9 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
 
       - name: Test with Gradle
         run: ./gradlew test --tests "*"
@@ -64,6 +70,9 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
 
       - name: Dokka with Gradle
         run: ./gradlew dokkaHtml
