@@ -1,8 +1,9 @@
 package ie.setu.soccerapp.controllers
 
 import ie.setu.soccerapp.models.Training
+import ie.setu.soccerapp.persistence.Serializer
 
-class TrainingAPI {
+class TrainingAPI(private val serializer: Serializer? = null) {
 
     private var trainingSessions = ArrayList<Training>()
 
@@ -20,6 +21,24 @@ class TrainingAPI {
             }
             list
         }
+    }
+
+    @Throws(Exception::class)
+    fun load() {
+        if (serializer == null) {
+            return
+        }
+
+        @Suppress("UNCHECKED_CAST")
+        val loaded = serializer.read() as? ArrayList<Training>
+        if (loaded != null) {
+            trainingSessions = loaded
+        }
+    }
+
+    @Throws(Exception::class)
+    fun store() {
+        serializer?.write(trainingSessions)
     }
 }
 

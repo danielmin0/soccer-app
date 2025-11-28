@@ -9,20 +9,29 @@ import ie.setu.soccerapp.models.TrainingPlayers
 import java.util.*
 import ie.setu.soccerapp.utils.isValidPosition
 import ie.setu.soccerapp.utils.isValidParticipation
+import ie.setu.soccerapp.persistence.JSONSerializer
+import java.io.File
 
-private val playerAPI = PlayerAPI()
-private val trainingAPI = TrainingAPI()
-private val trainingPlayersAPI = TrainingPlayersAPI()
+private val playerAPI = PlayerAPI(JSONSerializer(File("players.json")))
+private val trainingAPI = TrainingAPI(JSONSerializer(File("trainings.json")))
+private val trainingPlayersAPI = TrainingPlayersAPI(JSONSerializer(File("trainingPlayers.json")))
 
-// scanner for reading user input
+
 private val scanner = Scanner(System.`in`)
 
 fun main() {
+    try {
+        playerAPI.load()
+        trainingAPI.load()
+        trainingPlayersAPI.load()
+        println("Data loaded from files.")
+    } catch (e: Exception) {
+        println("No saved data found, starting fresh.")
+    }
     println("Welcome to the Soccer App!")
     var option: Int
     do {
         option = mainMenu()
-        // handle the menu choices
         when (option) {
             1 -> addPlayer()
             2 -> listPlayers()
@@ -31,13 +40,21 @@ fun main() {
             5 -> addTrainingPlayer()
             6 -> listTrainingPlayers()
             7 -> generateReports()
-            0 -> println("Exiting App...")
+            0 -> {
+                try {
+                    playerAPI.store()
+                    trainingAPI.store()
+                    trainingPlayersAPI.store()
+                    println("Data saved. Exiting App...")
+                } catch (e: Exception) {
+                    println("Error saving data: ${e.message}")
+                }
+            }
             else -> println("Invalid option. Try again.")
         }
     } while (option != 0)
 }
 
-// show the menu and return the option picked
 fun mainMenu(): Int {
     println(
         """
@@ -111,7 +128,6 @@ fun listTrainings() {
     println(trainingAPI.listAllTrainings())
 }
 
-// link a player to a training session
 fun addTrainingPlayer() {
     print("Enter Record ID: ")
     val id = scanner.nextInt()
@@ -144,7 +160,6 @@ fun listTrainingPlayers() {
     println(trainingPlayersAPI.listAllTrainingPlayers())
 }
 
-// show the report for each training session
 fun generateReports() {
     println(trainingPlayersAPI.generateTrainingReports())
 }

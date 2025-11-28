@@ -13,10 +13,13 @@ repositories {
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
 
+    testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+
+    implementation("com.thoughtworks.xstream:xstream:1.4.21")
 }
+
 
 kotlin {
     jvmToolchain(21)

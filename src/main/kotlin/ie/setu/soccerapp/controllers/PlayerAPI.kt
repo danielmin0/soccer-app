@@ -1,9 +1,11 @@
 package ie.setu.soccerapp.controllers
 
 import ie.setu.soccerapp.models.Player
+import ie.setu.soccerapp.persistence.Serializer
 
-class PlayerAPI {
+class PlayerAPI(private val serializer: Serializer? = null) {
 
+    // list to store all players
     private var players = ArrayList<Player>()
 
     fun add(player: Player): Boolean {
@@ -21,4 +23,23 @@ class PlayerAPI {
             list
         }
     }
+
+    @Throws(Exception::class)
+    fun load() {
+        if (serializer == null) {
+            return
+        }
+
+        @Suppress("UNCHECKED_CAST")
+        val loaded = serializer.read() as? ArrayList<Player>
+        if (loaded != null) {
+            players = loaded
+        }
+    }
+
+    @Throws(Exception::class)
+    fun store() {
+        serializer?.write(players)
+    }
 }
+

@@ -1,19 +1,20 @@
 package ie.setu.soccerapp.controllers
 
 import ie.setu.soccerapp.models.TrainingPlayers
+import ie.setu.soccerapp.persistence.Serializer
 
-class TrainingPlayersAPI {
+class TrainingPlayersAPI(private val serializer: Serializer? = null) {
 
     private var trainingPlayers = ArrayList<TrainingPlayers>()
 
     fun add(trainingPlayer: TrainingPlayers): Boolean {
 
+        // simple check so time is not negative
         if (trainingPlayer.timeAttended < 0) {
             println("Time attended cannot be negative.")
             return false
         }
 
-        println("Adding record for player ${trainingPlayer.playerId} in session ${trainingPlayer.sessionId}")
         val added = trainingPlayers.add(trainingPlayer)
 
         if (!added) {
@@ -69,7 +70,8 @@ class TrainingPlayersAPI {
                 }
             }
 
-            val avgAttendance = if (numPlayers > 0) totalTime / numPlayers else 0.0
+            val avgAttendance =
+                if (numPlayers > 0) totalTime / numPlayers else 0.0
 
             reports += "Session $sessionId: " +
                     "Players=$numPlayers, Injured=$numInjured, " +
@@ -78,5 +80,23 @@ class TrainingPlayersAPI {
         }
 
         return reports
+    }
+
+    @Throws(Exception::class)
+    fun load() {
+        if (serializer == null) {
+            return
+        }
+
+        @Suppress("UNCHECKED_CAST")
+        val loaded = serializer.read() as? ArrayList<TrainingPlayers>
+        if (loaded != null) {
+            trainingPlayers = loaded
+        }
+    }
+
+    @Throws(Exception::class)
+    fun store() {
+        serializer?.write(trainingPlayers)
     }
 }
