@@ -25,7 +25,7 @@ fun main() {
         trainingAPI.load()
         trainingPlayersAPI.load()
         println("Data loaded from files.")
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         println("No saved data found, starting fresh.")
     }
     println("Welcome to the Soccer App!")
